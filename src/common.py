@@ -10,8 +10,20 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-_KAGGLE = Path("/kaggle/input/petfinder-ai-fur-good")
-RAW = _KAGGLE if _KAGGLE.exists() else ROOT / "data" / "raw"   # same code runs locally and on Kaggle
+
+
+def _find_raw():
+    """Competition data root: Kaggle's mount (its exact path has varied) or data/raw locally."""
+    k = Path("/kaggle/input")
+    if k.exists():
+        for pat in ("petfinder-ai-fur-good", "*", "*/*"):
+            for d in sorted(k.glob(pat)):
+                if (d / "petfinder-adoption-prediction").is_dir():
+                    return d
+    return ROOT / "data" / "raw"
+
+
+RAW = _find_raw()   # same code runs locally and on Kaggle
 ART = ROOT / "artifacts"
 ADOPT = RAW / "petfinder-adoption-prediction"
 PAWP = RAW / "petfinder-pawpularity-score"

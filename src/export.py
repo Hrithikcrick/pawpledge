@@ -1,6 +1,6 @@
 """Export the in-browser models.
 
-web/models/vision.onnx      student encoder + appeal head + 12 flag heads + PCA projection (int8)
+web/models/vision.onnx      student encoder + appeal head + 12 flag heads + PCA projection (fp16-stored weights)
 web/models/forecaster.json  LightGBM deploy model as compact tree arrays
 Also verifies parity: ONNX(int8) vs PyTorch, and JSON-tree evaluator vs LightGBM.
 """

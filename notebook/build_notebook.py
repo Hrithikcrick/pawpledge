@@ -46,7 +46,8 @@ code("""
 import os, sys, subprocess, pathlib
 ON_KAGGLE = pathlib.Path('/kaggle/input').exists()
 if ON_KAGGLE:
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'open_clip_torch', 'lightgbm', 'onnx', 'onnxruntime'], check=False)
+    # PE-Core needs a recent open_clip and SigLIP 2 a recent timm (versions used locally: open_clip 4.3, timm 1.0.32)
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-U', 'open_clip_torch>=4.0', 'timm>=1.0.20', 'onnx', 'onnxruntime'], check=False)
     os.chdir('/kaggle/working')
 else:
     os.chdir(pathlib.Path.cwd().parent if pathlib.Path.cwd().name == 'notebook' else pathlib.Path.cwd())
@@ -77,7 +78,7 @@ def run_embed(model, pretrained, tag, bs=32):
     if os.path.exists(out):
         print('cached', out); return
     subprocess.run([sys.executable, 'src/embed.py', '--list', 'artifacts/img_core.csv', '--model', model,
-                    '--pretrained', pretrained, '--out', out, '--bs', str(bs)], check=True)
+                    '--pretrained', pretrained, '--out', out, '--bs', str(bs), '--workers', '4' if ON_KAGGLE else '0'], check=True)
 run_embed(TEACHER[0], 'timm', TEACHER[1])
 run_embed('PE-Core-T-16-384', 'meta', 'pe_t')
 run_embed('PE-Core-S-16-384', 'meta', 'pe_s')
