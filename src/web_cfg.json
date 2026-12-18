@@ -1,0 +1,157 @@
+{
+  "teacher_name": "SigLIP 2 ViT-B/16",
+  "student_name": "PE-Core Small",
+  "costs": {
+    "food_per_day": {
+      "cat": 3.5,
+      "dog": {
+        "1": 3.5,
+        "2": 5.0,
+        "3": 7.0,
+        "4": 9.0
+      }
+    },
+    "overhead_per_day": 2.0,
+    "vaccination": {
+      "dog": 120,
+      "cat": 90
+    },
+    "deworming": 20,
+    "sterilization": {
+      "dog": {
+        "m": 250,
+        "f": 350
+      },
+      "cat": {
+        "m": 120,
+        "f": 200
+      }
+    },
+    "vet_check": 60,
+    "minor_injury": 150,
+    "serious_injury": 600,
+    "cap_days": 90,
+    "note": "Illustrative Malaysian defaults, not quotes. Each shelter sets its own prices, and receipts for vet items are posted back to the campaign page."
+  },
+  "ranking": {
+    "lambda": 1.0,
+    "fair": 0.6,
+    "finish": 1.0,
+    "prior_strength": 20,
+    "base_rate": 0.03
+  },
+  "cost_model": {
+    "inputs": [
+      {
+        "key": "users",
+        "label": "Active users / month",
+        "value": 1000,
+        "step": 100
+      },
+      {
+        "key": "conv",
+        "label": "Users who give (%)",
+        "value": 1.5,
+        "step": 0.1
+      },
+      {
+        "key": "gift",
+        "label": "Average gift (RM)",
+        "value": 30,
+        "step": 1
+      },
+      {
+        "key": "guardian_share",
+        "label": "Donors who go monthly (%)",
+        "value": 10,
+        "step": 1
+      },
+      {
+        "key": "guardian_amt",
+        "label": "Monthly gift (RM)",
+        "value": 30,
+        "step": 1
+      },
+      {
+        "key": "match_rate",
+        "label": "Sponsor match added (%)",
+        "value": 25,
+        "step": 1
+      },
+      {
+        "key": "fee_pct",
+        "label": "Payment fees (%)",
+        "value": 3,
+        "step": 0.1
+      },
+      {
+        "key": "pages",
+        "label": "Pages per user",
+        "value": 6,
+        "step": 1
+      },
+      {
+        "key": "page_mb",
+        "label": "MB per page",
+        "value": 0.4,
+        "step": 0.1
+      },
+      {
+        "key": "shelter_share",
+        "label": "Users who are shelters (%)",
+        "value": 3,
+        "step": 1
+      },
+      {
+        "key": "model_mb",
+        "label": "Model + runtime download (MB)",
+        "value": 70,
+        "step": 1
+      },
+      {
+        "key": "free_gb",
+        "label": "Free bandwidth (GB)",
+        "value": 100,
+        "step": 10
+      },
+      {
+        "key": "usd_per_gb",
+        "label": "Extra bandwidth (USD/GB)",
+        "value": 0.08,
+        "step": 0.01
+      },
+      {
+        "key": "api_calls",
+        "label": "API calls per user",
+        "value": 20,
+        "step": 1
+      },
+      {
+        "key": "usd_per_m_calls",
+        "label": "USD per million calls",
+        "value": 0.3,
+        "step": 0.05
+      },
+      {
+        "key": "base_usd",
+        "label": "Fixed platform cost (USD)",
+        "value": 5,
+        "step": 1
+      },
+      {
+        "key": "fx",
+        "label": "RM per USD",
+        "value": 4.4,
+        "step": 0.1
+      }
+    ]
+  },
+  "limitations": [
+    "Adoption labels come from PetFinder.my listings collected around 2018-2019. Patterns may have shifted, so the forecaster should be retrained on fresh listings before launch.",
+    "AdoptionSpeed is coarse (five bands; the last means 'not adopted within 100 days'). We map bands to day estimates, so a single pet's goal can be off by about a month.",
+    "Pawpularity measures page views, not donations. No public data links photos to gifts, so appeal is used only to pick cover photos and as a ranking prior; real conversion is learned online.",
+    "The ranking simulation uses synthetic donors. It shows the direction and size of the trade-off, not expected real-world totals.",
+    "Item prices are illustrative defaults; live campaigns need shelter-set prices and receipts.",
+    "The forecaster learns from past adopter behaviour, including its biases (for example, adult pets wait longer). PawPledge uses that signal to send more money to those pets, never to hide them."
+  ]
+}

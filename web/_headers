@@ -1,0 +1,13 @@
+# Cloudflare Pages / Netlify: cross-origin isolation lets ONNX Runtime Web use multiple threads.
+# All assets are same-origin, so require-corp breaks nothing. (GitHub Pages ignores this file and runs single-threaded.)
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/models/*
+  Cache-Control: public, max-age=2592000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=2592000, immutable
